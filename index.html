@@ -3,21 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Maple St. 143</title>
+<title>Day 17 — 143 Maple Street</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
 body{overflow:hidden;background:#000;font-family:Georgia,serif}
 canvas{display:block}
-#hint,#msg{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;color:#fff;background:#000a;padding:10px 18px;border-radius:20px;text-align:center;pointer-events:none;transition:opacity .6s}
-#hint{top:16px;font-size:13px}
-#msg{bottom:25%;opacity:0;font-style:italic}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:25%;width:max-content;max-width:90vw;color:#fff;background:#000a;padding:10px 18px;border-radius:20px;text-align:center;pointer-events:none;transition:opacity .6s;opacity:0;font-style:italic}
 #dot{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#fffa;pointer-events:none}
 #joy{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:2px solid #fff8;background:#fff2;display:none}
 #knob{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fffb}
 </style>
 </head>
 <body>
-<div id="hint">143 Maple Street · Click to look · WASD / arrows to walk</div>
 <div id="msg"></div><div id="dot"></div>
 <div id="joy"><div id="knob"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -533,7 +530,7 @@ el.addEventListener('pointerup',e=>{
 });
 el.addEventListener('pointercancel',e=>delete ptr[e.pointerId]);
 addEventListener('mousemove',e=>{if(document.pointerLockElement)look(e.movementX,e.movementY,.0023)});
-if(mob){joy.style.display='block';$('hint').textContent='143 Maple Street · Left stick to walk · Drag to look'}
+if(mob){joy.style.display='block'}
 let jid=null;
 function stick(e){
   if(e.pointerId!==jid)return;
@@ -546,7 +543,6 @@ joy.addEventListener('pointerdown',e=>{audio();jid=e.pointerId;joy.setPointerCap
 joy.addEventListener('pointermove',stick);
 const release=e=>{if(e.pointerId===jid){jid=null;jx=jy=0;knob.style.transform=''}};
 joy.addEventListener('pointerup',release);joy.addEventListener('pointercancel',release);
-setTimeout(()=>$('hint').style.opacity=0,8000);
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
 
 /* ---------- main loop ---------- */
